@@ -33,12 +33,14 @@ export function createScanner({ today = todayISO(), soonDays = 90 } = {}) {
         files++;
         const fresh = [];
         let lines;
+        let isOutput;
         for (const use of detect(file, modelNames)) {
           lines ??= file.text.split(/\r?\n/);
+          isOutput ??= file.path.endsWith('.ipynb') ? notebookOutput(lines) : () => false;
           const text = lines[use.line - 1] ?? '';
           if (IGNORE_LINE.test(text)) continue;
           const fileKind = placeKind(file.path);
-          const kind = fileKind === 'code' && COMMENT_LINE.test(text) ? 'comment' : fileKind;
+          const kind = fileKind !== 'code' ? fileKind : isOutput(use.line) ? 'output' : COMMENT_LINE.test(text) ? 'comment' : 'code';
           for (const fact of factsFor(use)) {
             const item = items.get(fact.key) ?? { ...fact, places: [] };
             const wasInUse = isInUse(item);
@@ -68,6 +70,17 @@ export function createScanner({ today = todayISO(), soonDays = 90 } = {}) {
   }
 
   return { today, start };
+}
+
+// A saved notebook lists each cell's "outputs" before its "source".
+function notebookOutput(lines) {
+  let inside = false;
+  const flags = lines.map((line) => {
+    if (/^\s*"outputs": \[/.test(line)) inside = true;
+    else if (/^\s*"source": /.test(line)) inside = false;
+    return inside;
+  });
+  return (line) => flags[line - 1];
 }
 
 const isInUse = (item) => item.places.some((p) => p.kind === 'code');

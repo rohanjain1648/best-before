@@ -76,3 +76,12 @@ test('hands over each new item as it is found', () => {
   assert.deepEqual(session.add({ path: 'a.ts', text: '"gpt-5"' }).map((i) => i.name), ['gpt-5']);
   assert.deepEqual(session.add({ path: 'b.ts', text: '"gpt-5"' }), []);
 });
+
+test('a notebook: code cells count, saved output does not', () => {
+  const notebook = JSON.stringify({
+    cells: [{ cell_type: 'code', outputs: [{ text: ['Message(model="gpt-4")\n'] }], source: ['ask(model="gpt-5")\n'] }],
+  }, null, 1);
+  const { expired, mentions } = scan({ 'demo.ipynb': notebook });
+  assert.deepEqual(names(expired), ['gpt-5']);
+  assert.deepEqual(mentions.map((i) => [i.name, i.places[0].kind]), [['gpt-4', 'output']]);
+});
