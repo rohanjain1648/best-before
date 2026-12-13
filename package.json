@@ -1,0 +1,13 @@
+{
+  "name": "best-before",
+  "version": "0.1.0",
+  "description": "Finds what in your code has expired or is about to: AI models, runtimes, Docker images, GitHub Actions and frameworks.",
+  "type": "module",
+  "bin": { "best-before": "bin/best-before.js" },
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "dev": "node scripts/dev-server.js",
+    "update-data": "node scripts/update-data.js"
+  }
+}
