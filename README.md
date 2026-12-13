@@ -105,7 +105,7 @@ npx github:rohanjain1648/best-before
 It is plain JavaScript with no dependencies and no build step. The website, command line, GitHub Action and agent hook all run the same scanner in `src/`.
 
 ```sh
-npm test       # 108 tests
+npm test       # 113 tests
 npm run dev    # the website on http://localhost:4173
 ```
 

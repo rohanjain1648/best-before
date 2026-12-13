@@ -1,4 +1,5 @@
 import { toPrompt, toCalendar } from '../src/report.js';
+import { scanEvents } from './events.js';
 import { el, liveLabel, reportLabel } from './label.js';
 import sample from './sample.js';
 
@@ -48,13 +49,14 @@ async function check(text, { fromAddress = false } = {}) {
 
   let live;
   try {
-    for await (const event of scanEvents(repo, controller.signal)) {
+    for await (const event of scanEvents(repo, { signal: controller.signal })) {
       if (event.type === 'error') throw new Problem(event.message);
       if (event.type === 'start') {
         live = liveLabel(event);
         label.replaceChildren(...live.nodes);
         if (matchMedia('(max-width: 60rem)').matches) $('facts').scrollIntoView({ block: 'start' });
-        if (!fromAddress) history.pushState(null, '', `?repo=${event.repo}`);
+        const address = `?repo=${event.repo}`;
+        if (!fromAddress && location.search !== address) history.pushState(null, '', address);
       }
       if (event.type === 'progress') live.progress(event);
       if (event.type === 'found' && (event.item.ended || event.item.daysLeft <= SOON_DAYS)) live.found(event.item);
@@ -78,26 +80,6 @@ async function check(text, { fromAddress = false } = {}) {
 }
 
 class Problem extends Error {}
-
-async function* scanEvents(repo, signal) {
-  const response = await fetch(`/api/scan?repo=${encodeURIComponent(repo)}`, { signal });
-  if (!response.ok) throw new Error(`The server answered ${response.status}`);
-  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
-  let rest = '';
-  let finished = false;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    const lines = (rest + value).split('\n');
-    rest = lines.pop();
-    for (const line of lines) {
-      const event = JSON.parse(line);
-      finished ||= event.type === 'done' || event.type === 'error';
-      yield event;
-    }
-  }
-  if (!finished) throw new Error('The stream ended early');
-}
 
 function fail(message) {
   problem.textContent = message;
