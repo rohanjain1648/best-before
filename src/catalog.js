@@ -47,7 +47,7 @@ export function createCatalog({ models, modelSources, actions, runners, products
     return fact({
       product: 'ai-model', version, name: version, category: 'AI model', ends: model.ends, replacement,
       effect: model.rerouted ? 'rerouted' : 'breaks',
-      source: { name: who, url: modelSources[model.provider] },
+      source: { name: who, url: model.source ?? modelSources[model.provider] },
       sentences: model.rerouted ? CONSEQUENCES.rerouted(who, model.replacement) : CONSEQUENCES.model(who),
     });
   }

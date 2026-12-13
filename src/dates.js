@@ -22,3 +22,11 @@ export function formatDate(iso) {
 export function todayISO(now = new Date()) {
   return now.toISOString().slice(0, 10);
 }
+
+export function howLong(days) {
+  if (days === 0) return 'today';
+  const size = Math.abs(days);
+  const [count, unit] = size < 60 ? [size, 'day'] : size < 730 ? [Math.round(size / 30.44), 'month'] : [Math.round(size / 365.25), 'year'];
+  const amount = `${count} ${unit}${count === 1 ? '' : 's'}`;
+  return days < 0 ? `${amount} ago` : `in ${amount}`;
+}

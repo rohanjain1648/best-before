@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseLongDate, daysBetween, formatDate } from '../src/dates.js';
+import { parseLongDate, daysBetween, formatDate, howLong } from '../src/dates.js';
 
 test('reads long and short month names, with or without bold marks', () => {
   assert.equal(parseLongDate('December 11, 2026'), '2026-12-11');
@@ -19,4 +19,13 @@ test('counts whole days, negative when the date has passed', () => {
 
 test('formats a date the way a person writes it', () => {
   assert.equal(formatDate('2026-12-11'), '11 Dec 2026');
+});
+
+test('says how long ago or how soon in words', () => {
+  assert.equal(howLong(0), 'today');
+  assert.equal(howLong(-1), '1 day ago');
+  assert.equal(howLong(-2), '2 days ago');
+  assert.equal(howLong(32), 'in 32 days');
+  assert.equal(howLong(-590), '19 months ago');
+  assert.equal(howLong(-1200), '3 years ago');
 });
