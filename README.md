@@ -99,7 +99,7 @@ If it picks a model that has ended, it is told, and it changes the line a few se
 
 ## What it leaves alone
 
-- **Docs, tests, comments, notebook output and old migrations.** Nothing runs there, so they are listed separately.
+- **Docs, tests, comments, notebook output and old migrations.** Your app does not run these, so they are listed separately.
 - **Bedrock, Vertex and Azure model names.** Those clouds set their own end dates.
 - **Minimum versions.** `node >=18` does not mean you run Node 18.
 - **Test matrices** that cover an old version next to a supported one.
