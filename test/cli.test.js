@@ -76,6 +76,13 @@ test('the hook tells an agent about the expired model it just wrote', () => {
   assert.match(stderr, /Use gpt-6\.2-sol/);
 });
 
+test('the hook says when the dates were checked, so an agent can act without looking them up again', () => {
+  const file = join(folder('agent-act', { 'llm.ts': 'const model = "gpt-5";\n' }), 'llm.ts');
+  const { stderr } = edited(file, { new_string: 'const model = "gpt-5";' });
+  assert.match(stderr, /checked against the sources above on 13 Dec 2026/);
+  assert.match(stderr, /Change each line now/);
+});
+
 test('the hook stays quiet about old lines the agent did not write', () => {
   const file = join(folder('agent-old', { 'llm.ts': 'const model = "gpt-5";\nconst b = 2;\n' }), 'llm.ts');
   assert.deepEqual(edited(file, { new_string: 'const b = 2;' }), { status: 0, stdout: '', stderr: '' });

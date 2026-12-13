@@ -58,3 +58,12 @@ test('repo content is only ever added to the page as text', () => {
     assert.doesNotMatch(readFileSync(new URL(`../web/${file}`, import.meta.url), 'utf8'), /innerHTML|insertAdjacentHTML|document\.write/);
   }
 });
+
+// npx fetches the package from GitHub again every time it runs: 13 seconds, against half a second for an installed copy.
+test('the hook setup we publish does not download the tool again on every edit', () => {
+  const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
+  for (const [name, text] of [['README.md', readme], ['index.html', html]]) {
+    assert.equal(/"command": "([^"]*hook)"/.exec(text)?.[1], 'best-before hook', `the command in ${name}`);
+    assert.match(text, /npm install --global github:rohanjain1648\/best-before/, `${name} should say to install it first`);
+  }
+});

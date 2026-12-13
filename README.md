@@ -33,7 +33,7 @@ Expired
 
 OpenAI's shutdown date for `gpt-5` was 11 December 2026. Anthropic retired Claude Sonnet 4.5 on 30 November. On days like those nothing in your repo changes, so nothing warns you. The next request just fails. GitHub search still finds about 290,000 public files that name that one Sonnet model.
 
-Coding agents make it worse. They write the names they learned in training, and many of those have been retired since.
+Coding agents make it worse. They write the names they learned in training, and many of those have been retired since. We asked Claude Code for a small OpenAI script five times without naming a model. Two scripts used a model that was already shut down, and one used a model that ends next month.
 
 ## Use it
 
@@ -59,7 +59,13 @@ npx github:rohanjain1648/best-before
 - uses: rohanjain1648/best-before@main
 ```
 
-**While your coding agent works.** Add this to `.claude/settings.json`. When Claude Code writes something that has expired, it is told straight away, with the replacement and the source.
+**While your coding agent works.** Install it once, so each check takes about half a second:
+
+```sh
+npm install --global github:rohanjain1648/best-before
+```
+
+Then add this to `.claude/settings.json`. When Claude Code writes something that has expired, it is told straight away, with the replacement and the source.
 
 ```json
 {
@@ -67,7 +73,7 @@ npx github:rohanjain1648/best-before
     "PostToolUse": [
       {
         "matcher": "Edit|Write|MultiEdit",
-        "hooks": [{ "type": "command", "command": "npx github:rohanjain1648/best-before hook" }]
+        "hooks": [{ "type": "command", "command": "best-before hook" }]
       }
     ]
   }
@@ -105,7 +111,7 @@ npx github:rohanjain1648/best-before
 It is plain JavaScript with no dependencies and no build step. The website, command line, GitHub Action and agent hook all run the same scanner in `src/`.
 
 ```sh
-npm test       # 113 tests
+npm test       # 115 tests
 npm run dev    # the website on http://localhost:4173
 ```
 

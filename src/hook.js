@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { basename, relative } from 'node:path';
 import { createScanner } from './scan.js';
 import { endPhrase } from './report.js';
+import { formatDate } from './dates.js';
 
 export function checkEdit(hookInput, { today } = {}) {
   let edit;
@@ -26,7 +27,7 @@ export function checkEdit(hookInput, { today } = {}) {
 
   const session = createScanner({ today }).start();
   session.add({ path, text });
-  const { expired, soon } = session.finish();
+  const { expired, soon, checkedOn } = session.finish();
   const found = [...expired, ...soon]
     .map((item) => ({ ...item, places: item.places.filter((p) => p.kind === 'code' && written.includes(p.text)) }))
     .filter((item) => item.places.length > 0);
@@ -35,6 +36,6 @@ export function checkEdit(hookInput, { today } = {}) {
   return [
     `Best Before: ${path} now uses something that has expired or ends soon.`,
     ...found.map((item) => `- Line ${item.places.map((p) => p.line).join(', ')}: ${item.name} ${endPhrase(item)}. ${item.consequence}${item.replacement ? ` Use ${item.replacement}.` : ''} Source: ${item.source.url}`),
-    'Check the source and update the line, unless the old version is intended. To keep it, add the comment "best-before: ignore" on that line.',
+    `These dates were checked against the sources above on ${formatDate(checkedOn)}. Change each line now and tell the user what you changed, unless they want the old version. To keep one, add the comment "best-before: ignore" on its line.`,
   ].join('\n');
 }
