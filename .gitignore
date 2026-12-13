@@ -5,3 +5,4 @@ node_modules/
 .playwright-mcp/
 .env*
 *.log
+!examples/ticket-desk/.claude/

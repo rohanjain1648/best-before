@@ -1,0 +1,8 @@
+{
+  "name": "ticket-desk",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "openai": "^6.0.0"
+  }
+}

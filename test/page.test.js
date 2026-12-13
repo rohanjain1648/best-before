@@ -64,6 +64,13 @@ test('the hook setup we publish does not download the tool again on every edit',
   const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
   for (const [name, text] of [['README.md', readme], ['index.html', html]]) {
     assert.equal(/"command": "([^"]*hook)"/.exec(text)?.[1], 'best-before hook', `the command in ${name}`);
-    assert.match(text, /npm install --global github:rohanjain1648\/best-before/, `${name} should say to install it first`);
+    assert.match(text, /npm (install --global|i -g) github:rohanjain1648\/best-before/, `${name} should say to install it first`);
   }
+});
+
+test('the sample project switches the hook on exactly as the README says', () => {
+  const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
+  const published = /```json\n([\s\S]*?)```/.exec(readme)[1];
+  const sample = readFileSync(new URL('../examples/ticket-desk/.claude/settings.json', import.meta.url), 'utf8');
+  assert.deepEqual(JSON.parse(sample), JSON.parse(published));
 });

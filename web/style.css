@@ -103,7 +103,7 @@ code { font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; f
 .use, .dates { border-top: 3px solid; padding-block: 2rem 4rem; }
 .use h2, .dates h2 { font-weight: 900; font-size: clamp(2rem, 4vw, 3rem); line-height: 1; letter-spacing: -.035em; }
 .ways { display: grid; gap: 2.5rem; margin-top: 2rem; }
-@media (min-width: 60rem) { .ways { grid-template-columns: 1fr 1fr 1.35fr; } }
+@media (min-width: 60rem) { .ways { grid-template-columns: 1fr 1fr 1.1fr; } }
 .ways > div { min-width: 0; }
 h3 { font-size: 1.25rem; font-weight: 900; letter-spacing: -.01em; }
 .ways p { margin-top: .4rem; }

@@ -80,6 +80,12 @@ Then add this to `.claude/settings.json`. When Claude Code writes something that
 }
 ```
 
+To see it happen, open Claude Code in [examples/ticket-desk](examples/ticket-desk), a tiny project with the hook switched on, and ask:
+
+> Write summarise.js: read tickets/1042.txt and summarise it in one sentence with the OpenAI API. Keep it short. Don't run it.
+
+If it picks a model that has ended, it is told, and it changes the line a few seconds later.
+
 ## What it checks
 
 | What | Where it looks | Where the dates come from |
@@ -111,7 +117,7 @@ Then add this to `.claude/settings.json`. When Claude Code writes something that
 It is plain JavaScript with no dependencies and no build step. The website, command line, GitHub Action and agent hook all run the same scanner in `src/`.
 
 ```sh
-npm test       # 115 tests
+npm test       # 116 tests
 npm run dev    # the website on http://localhost:4173
 ```
 
