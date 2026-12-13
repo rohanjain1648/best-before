@@ -83,3 +83,8 @@ test('stops at the size limit and marks the report as partial', async () => {
   assert.equal(events.at(-1).type, 'done');
   assert.equal(events.at(-1).partial, true);
 });
+
+test('says so when the download breaks off half way', async () => {
+  const events = await collect(scanRepo('acme/bot', options(fakeFetch(200, inSmallChunks(archive.subarray(0, 150), 50)))));
+  assert.deepEqual([events.at(-1).type, events.at(-1).code], ['error', 'unavailable']);
+});

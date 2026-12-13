@@ -33,25 +33,29 @@ export async function* scanRepo(input, {
   let lastProgress = 0;
   let partial = false;
 
-  for await (const entry of download.entries) {
-    commit ??= entry.commit;
-    bytes += entry.size;
-    if (bytes > maxBytes || Date.now() - started > maxMs) {
-      partial = true;
-      break;
-    }
-    if (entry.path === '.bestbeforeignore') {
-      ignored = ignoreRules(await entry.read());
-      continue;
-    }
-    if (!shouldRead(entry.path, entry.size) || ignored(entry.path)) continue;
+  try {
+    for await (const entry of download.entries) {
+      commit ??= entry.commit;
+      bytes += entry.size;
+      if (bytes > maxBytes || Date.now() - started > maxMs) {
+        partial = true;
+        break;
+      }
+      if (entry.path === '.bestbeforeignore') {
+        ignored = ignoreRules(await entry.read());
+        continue;
+      }
+      if (!shouldRead(entry.path, entry.size) || ignored(entry.path)) continue;
 
-    files++;
-    for (const item of session.add({ path: entry.path, text: await entry.read() })) yield { type: 'found', item };
-    if (Date.now() - lastProgress >= progressEveryMs) {
-      lastProgress = Date.now();
-      yield { type: 'progress', files, path: entry.path };
+      files++;
+      for (const item of session.add({ path: entry.path, text: await entry.read() })) yield { type: 'found', item };
+      if (Date.now() - lastProgress >= progressEveryMs) {
+        lastProgress = Date.now();
+        yield { type: 'progress', files, path: entry.path };
+      }
     }
+  } catch {
+    return yield failure('unavailable'); // the download broke off, so the report would be wrong
   }
   yield { type: 'done', repo, commit, partial, report: session.finish() };
 }
