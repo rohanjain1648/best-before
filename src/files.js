@@ -7,6 +7,7 @@ const MAX_BYTES = 512 * 1024;
 
 const TEST_FOLDERS = /(^|\/)(tests?|__tests__|specs?|e2e|fixtures|__fixtures__|mocks|__mocks__|testdata|cassettes|snapshots|__snapshots__)\//i;
 const TEST_NAMES = /(^|\/)(test_[^/]+\.py|conftest\.py)$|[._-](test|spec)\.[a-z]+$/i;
+const MIGRATIONS = /(^|\/)migrations?\//i;
 const DOCS = /\.(mdx?|rst|adoc|txt)$/i;
 const CONFIG_IN_TXT = /(^|\/)(requirements[\w.-]*|runtime)\.txt$/i;
 
@@ -18,6 +19,7 @@ export function shouldRead(path, size) {
 export function placeKind(path) {
   if (TEST_FOLDERS.test(path)) return 'tests';
   if (!path.startsWith('.github/') && TEST_NAMES.test(path)) return 'tests';
+  if (MIGRATIONS.test(path)) return 'history';
   if (DOCS.test(path) && !CONFIG_IN_TXT.test(path)) return 'docs';
   return 'code';
 }

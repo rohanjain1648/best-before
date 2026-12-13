@@ -32,7 +32,7 @@ export function toText(report, { title = 'This folder', color = false, maxPlaces
   section('Ending soon', soon, '!', 33);
 
   if (later.length > 0) lines.push('', `Later: ${later.map((i) => `${i.name} (${formatDate(i.ends)})`).join(', ')}`);
-  if (mentions.length > 0) lines.push('', `Only in docs, tests or comments: ${mentions.map((i) => i.name).join(', ')}`);
+  if (mentions.length > 0) lines.push('', `Only in docs, tests, comments or old migrations: ${mentions.map((i) => i.name).join(', ')}`);
   lines.push('', paint(2, `End dates checked ${formatDate(report.checkedOn)}.`), '');
   return lines.join('\n');
 }

@@ -1,0 +1,17 @@
+name: Best Before
+description: Fails when something in the repo has expired, such as an AI model, runtime, Docker image, GitHub Action or framework.
+inputs:
+  path:
+    description: The folder to check.
+    default: .
+  fail-on:
+    description: Fail on what has "expired", or also on what ends "soon" (within 90 days).
+    default: expired
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: node "$GITHUB_ACTION_PATH/bin/best-before.js" "$TARGET" --fail-on "$FAIL_ON"
+      env:
+        TARGET: ${{ inputs.path }}
+        FAIL_ON: ${{ inputs.fail-on }}

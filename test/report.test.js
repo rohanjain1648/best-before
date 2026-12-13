@@ -18,7 +18,7 @@ test('the text report names the problem, the date, the place and the fix', () =>
   assert.match(text, /Use gpt-6\.2-sol/);
   assert.match(text, /src\/llm\.ts:1/);
   assert.match(text, /gpt-4o-mini\s+ends 14 Jan 2027, in 32 days/);
-  assert.match(text, /Only in docs, tests or comments: o3-mini/);
+  assert.match(text, /Only in docs, tests, comments or old migrations: o3-mini/);
 });
 
 test('the text report has no colour codes unless asked', () => {

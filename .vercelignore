@@ -1,0 +1,7 @@
+test/
+docs/
+scripts/
+.github/
+.claude/
+.remember/
+.playwright-mcp/

@@ -24,6 +24,7 @@ test('tells code from docs and tests', () => {
   assert.equal(placeKind('src/app.test.ts'), 'tests');
   assert.equal(placeKind('tests/unit/test_llm.py'), 'tests');
   assert.equal(placeKind('pkg/client_test.go'), 'tests');
+  assert.equal(placeKind('supabase/migrations/2024_add_profiles.sql'), 'history'); // already ran; never edited
 });
 
 test('an ignore file can exclude folders and file patterns', () => {

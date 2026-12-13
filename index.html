@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Best Before: find what has expired in your code</title>
+  <meta name="description" content="Paste a GitHub repo and see which AI models, runtimes, Docker images and GitHub Actions in it have expired or end soon.">
+  <meta name="theme-color" content="#ffdd2d">
+  <link rel="icon" href="/web/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Libre+Franklin:wght@400;600;900&display=swap">
+  <link rel="stylesheet" href="/web/style.css">
+  <script type="module" src="/web/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#facts">Skip to the results</a>
+  <header class="top">
+    <a class="brand" href="/">Best Before</a>
+    <nav aria-label="Main">
+      <a href="#use">Use it in your project</a>
+      <a href="https://github.com/rohanjain1648/best-before">Source code</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="shelf">
+      <section class="ask" aria-labelledby="title">
+        <h1 id="title">Check the date on your code</h1>
+        <p>Paste a public GitHub repo. You get a list of the AI models, runtimes, Docker images and GitHub Actions in it that have expired or end soon, and the lines to change.</p>
+        <form id="form" action="/" method="get" novalidate>
+          <label for="repo">GitHub repo</label>
+          <div class="field">
+            <input id="repo" name="repo" type="text" placeholder="owner/name" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="problem">
+            <button type="submit">Check</button>
+          </div>
+          <p id="problem" class="problem" role="alert"></p>
+        </form>
+        <p class="examples">No repo at hand? Check
+          <button type="button" data-repo="dockersamples/example-voting-app">Docker’s voting app</button>,
+          <button type="button" data-repo="anthropics/claude-quickstarts">Claude quickstarts</button> or
+          <button type="button" data-repo="gpt-engineer-org/gpt-engineer">gpt-engineer</button>.
+        </p>
+      </section>
+
+      <section class="facts" id="facts" aria-labelledby="facts-title" tabindex="-1">
+        <h2 id="facts-title">Expiry Facts</h2>
+        <noscript><p>This page needs JavaScript to read a repo. You can also run it in a terminal: npx github:rohanjain1648/best-before</p></noscript>
+        <div id="label"></div>
+      </section>
+    </div>
+
+    <section class="use" id="use" aria-labelledby="use-title">
+      <h2 id="use-title">Keep your repo fresh</h2>
+      <div class="ways">
+        <div>
+          <h3>On your computer</h3>
+          <p>Checks the folder you are in. Private code works too, because nothing is uploaded.</p>
+          <pre tabindex="0"><code>npx github:rohanjain1648/best-before</code></pre>
+        </div>
+        <div>
+          <h3>On every pull request</h3>
+          <p>Fails the build when something in the repo has expired.</p>
+          <pre tabindex="0"><code>- uses: actions/checkout@v7
+- uses: rohanjain1648/best-before@main</code></pre>
+        </div>
+        <div>
+          <h3>While your coding agent works</h3>
+          <p>Agents write the names they learned in training, and many have been retired since. This hook tells Claude Code the moment it happens.</p>
+          <pre tabindex="0"><code>{ "hooks": { "PostToolUse": [{
+  "matcher": "Edit|Write|MultiEdit",
+  "hooks": [{ "type": "command",
+    "command": "npx github:rohanjain1648/best-before hook"
+  }] }] } }</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="dates" aria-labelledby="dates-title">
+      <h2 id="dates-title">Where the dates come from</h2>
+      <p>AI model dates are read from the deprecation pages of <a href="https://platform.openai.com/docs/deprecations">OpenAI</a>, <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">Anthropic</a> and <a href="https://ai.google.dev/gemini-api/docs/deprecations">Google</a>. GitHub’s dates come from its own notices. Runtimes, databases, systems and frameworks come from <a href="https://endoflife.date">endoflife.date</a>.</p>
+      <p>Names in docs, tests, comments and old migrations are listed separately, because nothing runs there. Bedrock, Vertex and Azure names are skipped, because those clouds set their own dates. A range such as <code>node &gt;=18</code> is only a minimum, so it is not reported.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built from scratch by team AlphaGo for the Agent Online Hackathon, December 2026.</p>
+  </footer>
+  <p id="status" class="visually-hidden" role="status"></p>
+</body>
+</html>
