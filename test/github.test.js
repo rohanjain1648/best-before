@@ -88,3 +88,9 @@ test('says so when the download breaks off half way', async () => {
   const events = await collect(scanRepo('acme/bot', options(fakeFetch(200, inSmallChunks(archive.subarray(0, 150), 50)))));
   assert.deepEqual([events.at(-1).type, events.at(-1).code], ['error', 'unavailable']);
 });
+
+test('keeps reporting progress while it passes files it does not need', async () => {
+  const events = await collect(scanRepo('acme/bot', { ...options(fakeFetch(200, inSmallChunks(archive, 512))), progressEveryMs: 0 }));
+  const seen = events.filter((e) => e.type === 'progress').map((e) => e.path);
+  assert.ok(seen.includes('logo.png'), 'a long run of skipped files must not look like a frozen scan');
+});

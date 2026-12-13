@@ -41,6 +41,11 @@ export async function* scanRepo(input, {
         partial = true;
         break;
       }
+      // Skipped files count as progress too, so a repo full of images does not look frozen.
+      if (Date.now() - lastProgress >= progressEveryMs) {
+        lastProgress = Date.now();
+        yield { type: 'progress', files, path: entry.path };
+      }
       if (entry.path === '.bestbeforeignore') {
         ignored = ignoreRules(await entry.read());
         continue;
@@ -49,10 +54,6 @@ export async function* scanRepo(input, {
 
       files++;
       for (const item of session.add({ path: entry.path, text: await entry.read() })) yield { type: 'found', item };
-      if (Date.now() - lastProgress >= progressEveryMs) {
-        lastProgress = Date.now();
-        yield { type: 'progress', files, path: entry.path };
-      }
     }
   } catch {
     return yield failure('unavailable'); // the download broke off, so the report would be wrong

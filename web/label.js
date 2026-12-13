@@ -110,7 +110,7 @@ export function liveLabel(scan) {
     nodes,
     progress(event) {
       files.textContent = plural(event.files, 'file');
-      reading.textContent = `Reading ${event.path}`;
+      reading.textContent = `Looking at ${event.path}`;
     },
     found(item) {
       const list = item.ended ? 'expired' : 'soon';

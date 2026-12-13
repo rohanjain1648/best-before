@@ -2,7 +2,7 @@
 
 Finds what in your code has expired or is about to: AI models, runtimes, Docker images, GitHub Actions and frameworks. You get the line, the date and what to use instead.
 
-**Try it on any public repo:** LIVE_URL
+**Try it on any public repo:** https://best-before-theta.vercel.app
 
 ```
 $ npx github:rohanjain1648/best-before gpt-engineer-org/gpt-engineer
@@ -105,7 +105,7 @@ npx github:rohanjain1648/best-before
 It is plain JavaScript with no dependencies and no build step. The website, command line, GitHub Action and agent hook all run the same scanner in `src/`.
 
 ```sh
-npm test       # 107 tests
+npm test       # 108 tests
 npm run dev    # the website on http://localhost:4173
 ```
 
